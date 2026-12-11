@@ -39,6 +39,12 @@ public:
     // Devuelve un puntero a la escena actual (no toma propiedad).
     [[nodiscard]] Scene* getCurrentScene() const { return m_currentScene.get(); }
 
+	void deleteObjectInScene(UpdatableObj* obj) {
+		if (m_currentScene) {
+			m_currentScene->deleteObject(obj);
+		}
+	}
+
 private:
     SceneManager() = default;
 

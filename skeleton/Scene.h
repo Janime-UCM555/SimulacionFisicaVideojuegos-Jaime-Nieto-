@@ -72,6 +72,18 @@ public:
 	/// </summary>
 	/// <returns> Referencia constante al nombre de la escena </returns>
 	[[nodiscard]] const std::string& getName() const { return m_name; }
+
+	/// <summary>
+	/// Elimina un objeto UpdatableObj de la escena si está presente en v_objects.
+	/// </summary>
+	/// <param name="obj"> Puntero al objeto a eliminar </param>
+	void deleteObject(UpdatableObj* obj) {
+		auto it = std::find(v_objects.begin(), v_objects.end(), obj);
+		if (it != v_objects.end()) {
+			delete* it; // Liberar memoria del objeto
+			v_objects.erase(it); // Eliminar del vector
+		}
+	}
 #pragma endregion
 
 #pragma region Atributos

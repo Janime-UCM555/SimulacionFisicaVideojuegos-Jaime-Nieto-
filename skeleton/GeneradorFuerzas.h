@@ -386,6 +386,10 @@ public:
 		delete otherParticle;
 	}
 
+	void setLive(float liveTime) {
+		otherParticle->setLifeTime(liveTime);
+	}
+
 };
 
 class BuoyancyForce : public GeneradorFuerzas

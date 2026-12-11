@@ -34,6 +34,7 @@ void Scene4::generateSpringDemo() {
 
 	Particle* p3 = new Particle(ParticleDesc().position({ -10, 20, 0 }).velocity({ 0, 0, 0 }).acceleration({ 0, 0, 0 }).damping(0.85f).lifeTime(60.0f));
 	AnchoredSpringForce* anchoredSpring = new AnchoredSpringForce(1, 10, { 10.0f, 20.0f, 0.0f });
+	anchoredSpring->setLive(60.0f);
 	p3->addForce(anchoredSpring);
 	v_objects.push_back(p3);
 }

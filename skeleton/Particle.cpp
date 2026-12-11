@@ -1,5 +1,6 @@
 ﻿#include "GeneradorFuerzas.h"
 #include "Particle.h"
+#include "SceneManager.h"
 #include <algorithm>
 #include <cmath>
 
@@ -48,6 +49,12 @@ void Particle::update(double dt)
 	if (!renderItem) { return; }
 
 	age += dt;
+
+	if(isExpired())
+	{
+		SceneManager::instance().deleteObjectInScene(this);
+		return;
+	}
 
 	force = Vector3D(0, 0, 0);
 
