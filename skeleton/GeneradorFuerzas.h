@@ -342,3 +342,96 @@ public:
 	}
 #pragma endregion
 };
+
+class SpringForce : public GeneradorFuerzas
+{
+public:
+	SpringForce(double k, double restLength, Particle* otherParticle) 
+		: k(k)
+		, restLength(restLength)
+		, otherParticle(otherParticle)
+
+	{}
+	
+	Vector3D getForce(const Particle& p) const override {
+		Vector3D displacement = otherParticle->getPosition() - p.getPosition();
+
+		const float distance = displacement.magnitude();
+		const float extension = distance - restLength;
+		
+		return displacement.normalize() * (k * extension);
+	}
+
+	inline void setSpringConstant(float newk) { k = newk; }
+
+	virtual ~SpringForce() = default;
+
+protected:
+	double k;  // Constante de resorte
+	double restLength;  // Longitud de reposo del resorte
+	Particle* otherParticle;  // Puntero a la otra partícula conectada por el resorte
+
+};
+
+class AnchoredSpringForce : public SpringForce
+{
+public:
+	AnchoredSpringForce(double k, double restLength, const Vector3D& anchorPoint)
+		: SpringForce(k, restLength, nullptr)
+	{
+		otherParticle = new Particle(ParticleDesc().position(anchorPoint).mass(1.0f).shape(physx::PxBoxGeometry(1.0f, 1.0f, 1.0f)));
+	}
+
+	~AnchoredSpringForce() {
+		delete otherParticle;
+	}
+
+};
+
+class BuoyancyForce : public GeneradorFuerzas
+{
+public:
+	BuoyancyForce(float height, float volume, float density)
+		: height(height), volume(volume), density(density)
+	{};
+	~BuoyancyForce()
+	{
+		delete liquid;
+	};
+
+	virtual Vector3D getForce(const Particle& p) const override {
+		float depth = p.getPosition().y;
+		float submergedVolume = liquid->getPosition().y;
+
+		Vector3D f(0.0f, 0.0f, 0.0f);
+		float inmersed = 0.0f;
+		if(depth - submergedVolume > height * 0.5f)
+		{
+			inmersed = 0.0f;
+		}
+		else if(submergedVolume - depth > height * 0.5f)
+		{
+			inmersed = 1.0f;
+		}
+		else {
+			inmersed = (submergedVolume - depth) / height + 0.5f;
+		}
+
+		f.y = density * volume * gravity * inmersed;
+
+		return f;
+	}
+
+	void setLiquid(Particle* liquidParticle) {
+		liquid = liquidParticle;
+	}
+
+protected:
+	float height; // Altura del líquido (nivel de agua)
+	float volume; // Volumen de la partícula
+	float density; // Densidad del líquido
+	float gravity = 9.81f; // Aceleración debida a la gravedad
+
+	Particle* liquid; // Puntero a la partícula asociada a la fuerza de flotación
+
+};

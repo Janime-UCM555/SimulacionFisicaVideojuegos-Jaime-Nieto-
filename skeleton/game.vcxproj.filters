@@ -22,6 +22,7 @@
     <ClCompile Include="SistemaParticulas.cpp" />
     <ClCompile Include="GeneradorFuerzas.cpp" />
     <ClCompile Include="Scene3.cpp" />
+    <ClCompile Include="Scene4.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="core.hpp" />
@@ -47,6 +48,7 @@
     <ClInclude Include="GeneradorParticulas.h" />
     <ClInclude Include="GeneradorFuerzas.h" />
     <ClInclude Include="Scene3.h" />
+    <ClInclude Include="Scene4.h" />
   </ItemGroup>
   <ItemGroup>
     <Filter Include="Render">

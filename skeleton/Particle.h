@@ -79,11 +79,13 @@ struct ParticleDesc {
 	/// Establece la forma geométrica de la partícula a partir de cualquier tipo
 	/// de geometría de PhysX compatible con PxGeometryHolder (esfera, caja, cápsula, etc.).
 	/// </summary>
-	/// <typeparam name="Geometry"> Tipo de geometría de PhysX </typeparam>
 	/// <param name="g"> Geometría a usar para renderizar la partícula </param>
 	/// <returns> Referencia a esta descripción para encadenar llamadas </returns>
-	template <typename Geometry>
-	ParticleDesc& shape(const Geometry& g) { shape_ = physx::PxGeometryHolder(g); return *this; }
+	ParticleDesc& shape(const physx::PxGeometry& g)
+	{
+		shape_ = physx::PxGeometryHolder(g);
+		return *this;
+	}
 #pragma endregion
 };
 
